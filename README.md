@@ -2,6 +2,8 @@
 
 Ready-to-use agent templates for building a complete AI tech team. Each folder contains the skills, identity, and personality for one specialized agent.
 
+Full writeup: https://dev.to/zvone187/i-built-an-autonomous-dev-team-with-3-ai-agents-that-takes-a-linear-ticket-all-the-way-to-a-pull-291g
+
 ## What's Inside
 
 | Agent | Skills | Role |
