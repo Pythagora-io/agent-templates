@@ -1,0 +1,7 @@
+interface:
+  display_name: "Post-Implementation"
+  short_description: "Review, QA, PR, and final report"
+  default_prompt: "Use $post-implementation after implementation work is complete."
+
+policy:
+  allow_implicit_invocation: true

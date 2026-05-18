@@ -1,0 +1,7 @@
+interface:
+  display_name: "Pre-Implementation"
+  short_description: "Pull latest, prepare worktree, setup, tests, and report"
+  default_prompt: "Use $pre-implementation before starting implementation work on this task."
+
+policy:
+  allow_implicit_invocation: true

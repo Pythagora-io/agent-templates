@@ -1,0 +1,7 @@
+interface:
+  display_name: "Extensive Planning"
+  short_description: "Plan code changes before implementation"
+  default_prompt: "Use $extensive-planning to plan this feature thoroughly before implementation."
+
+policy:
+  allow_implicit_invocation: true

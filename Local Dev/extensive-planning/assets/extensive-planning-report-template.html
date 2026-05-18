@@ -1,0 +1,798 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Extensive Planning Report</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --page: #f3f6f5;
+        --paper: #ffffff;
+        --ink: #172026;
+        --muted: #66757f;
+        --border: #d9e1e2;
+        --border-strong: #b9c7c9;
+        --accent: #0f766e;
+        --accent-ink: #0b4f4a;
+        --accent-soft: #e7f4f1;
+        --blue: #2563eb;
+        --blue-soft: #eaf0ff;
+        --amber: #b45309;
+        --amber-soft: #fff4df;
+        --shadow: 0 18px 42px rgba(23, 32, 38, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(180deg, #e9f1ef 0, var(--page) 280px);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.58;
+      }
+
+      a {
+        color: var(--accent-ink);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        width: min(1180px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 36px 0 64px;
+      }
+
+      .report-shell {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(185, 199, 201, 0.68);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .hero {
+        background: var(--paper);
+        border-top: 6px solid var(--accent);
+        padding: 34px 36px 28px;
+      }
+
+      .eyebrow {
+        align-items: center;
+        color: var(--accent-ink);
+        display: inline-flex;
+        font-size: 0.78rem;
+        font-weight: 800;
+        gap: 8px;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        background: var(--accent);
+        border-radius: 999px;
+        content: "";
+        display: inline-block;
+        height: 8px;
+        width: 8px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 3.1rem;
+        font-weight: 760;
+        letter-spacing: 0;
+        line-height: 1.05;
+        margin-top: 12px;
+        max-width: 820px;
+      }
+
+      .hero-note {
+        color: var(--muted);
+        font-size: 1rem;
+        margin-top: 14px;
+        max-width: 760px;
+      }
+
+      .meta-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: 28px;
+      }
+
+      .meta-card {
+        background: #f8faf9;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        min-height: 86px;
+        padding: 14px;
+      }
+
+      .label {
+        color: var(--muted);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0;
+        line-height: 1.3;
+        text-transform: uppercase;
+      }
+
+      .value,
+      .placeholder {
+        color: var(--ink);
+      }
+
+      .placeholder {
+        color: #7a878f;
+      }
+
+      .meta-card .value,
+      .meta-card .placeholder {
+        display: block;
+        font-weight: 650;
+        margin-top: 8px;
+      }
+
+      .toc {
+        background: #fbfcfc;
+        border-bottom: 1px solid var(--border);
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 14px 36px;
+      }
+
+      .toc a {
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--ink);
+        font-size: 0.88rem;
+        font-weight: 650;
+        padding: 6px 12px;
+      }
+
+      .content {
+        background: var(--paper);
+        padding: 10px 36px 38px;
+      }
+
+      .section {
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+      }
+
+      .section:first-child {
+        border-top: 0;
+      }
+
+      .section-header {
+        align-items: start;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 64px minmax(0, 1fr);
+        margin-bottom: 18px;
+      }
+
+      .section-number {
+        align-items: center;
+        background: var(--accent-soft);
+        border: 1px solid #b6ddd7;
+        border-radius: 10px;
+        color: var(--accent-ink);
+        display: flex;
+        font-weight: 800;
+        height: 44px;
+        justify-content: center;
+        width: 44px;
+      }
+
+      h2 {
+        font-size: 1.55rem;
+        font-weight: 760;
+        letter-spacing: 0;
+        line-height: 1.18;
+      }
+
+      .section-intro {
+        color: var(--muted);
+        margin-top: 7px;
+        max-width: 820px;
+      }
+
+      h3 {
+        color: #26333a;
+        font-size: 1.02rem;
+        font-weight: 760;
+        letter-spacing: 0;
+        margin: 22px 0 10px;
+      }
+
+      ul,
+      ol {
+        margin: 10px 0 0;
+        padding-left: 22px;
+      }
+
+      li + li {
+        margin-top: 7px;
+      }
+
+      code {
+        background: #eef3f2;
+        border: 1px solid #d7e2e0;
+        border-radius: 6px;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.92em;
+        padding: 2px 6px;
+      }
+
+      .summary-grid,
+      .two-column {
+        display: grid;
+        gap: 14px;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .two-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .panel {
+        background: #fbfcfc;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .panel strong {
+        color: var(--ink);
+      }
+
+      .record {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        border-radius: 10px;
+        margin-top: 12px;
+        padding: 16px;
+      }
+
+      .record + .record {
+        margin-top: 14px;
+      }
+
+      .record-title {
+        color: var(--accent-ink);
+        font-size: 0.92rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+
+      .field-list {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .field {
+        min-width: 0;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      .field p {
+        margin-top: 5px;
+      }
+
+      .notice {
+        background: var(--blue-soft);
+        border: 1px solid #c9d8ff;
+        border-left: 4px solid var(--blue);
+        border-radius: 10px;
+        color: #1e3a8a;
+        margin-top: 14px;
+        padding: 14px 16px;
+      }
+
+      .warning {
+        background: var(--amber-soft);
+        border-color: #f5d39b;
+        border-left-color: var(--amber);
+        color: #78350f;
+      }
+
+      .ordered-workflow {
+        counter-reset: step;
+        display: grid;
+        gap: 10px;
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .ordered-workflow li {
+        align-items: start;
+        background: #fbfcfc;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        counter-increment: step;
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 34px minmax(0, 1fr);
+        margin-top: 0;
+        padding: 12px;
+      }
+
+      .ordered-workflow li::before {
+        align-items: center;
+        background: var(--accent-soft);
+        border-radius: 8px;
+        color: var(--accent-ink);
+        content: counter(step);
+        display: flex;
+        font-weight: 800;
+        height: 28px;
+        justify-content: center;
+        width: 28px;
+      }
+
+      .footer-note {
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+        padding-top: 22px;
+      }
+
+      @media (max-width: 820px) {
+        main {
+          width: min(100% - 20px, 1180px);
+          padding: 16px 0 34px;
+        }
+
+        .hero,
+        .content {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .toc {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .meta-grid,
+        .summary-grid,
+        .two-column,
+        .field-list {
+          grid-template-columns: 1fr;
+        }
+
+        .section-header {
+          grid-template-columns: 1fr;
+        }
+
+        .section-number {
+          height: 36px;
+          width: 36px;
+        }
+
+        h1 {
+          font-size: 2.15rem;
+        }
+
+        h2 {
+          font-size: 1.32rem;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        main {
+          padding: 0;
+          width: 100%;
+        }
+
+        .report-shell {
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+
+        .toc {
+          display: none;
+        }
+
+        .section {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article class="report-shell">
+        <header class="hero">
+          <div class="eyebrow">Planning Report</div>
+          <h1>Extensive Planning Report</h1>
+          <p class="hero-note">A structured implementation plan covering current architecture, planned changes, dependencies, refactoring, tests, and user stories before production code begins.</p>
+
+          <div class="meta-grid" aria-label="Report metadata">
+            <div class="meta-card">
+              <span class="label">Feature or Project</span>
+              <span class="placeholder">[Name]</span>
+            </div>
+            <div class="meta-card">
+              <span class="label">Prepared On</span>
+              <span class="placeholder">[Date]</span>
+            </div>
+            <div class="meta-card">
+              <span class="label">Status</span>
+              <span class="placeholder">[Draft, reviewed, approved]</span>
+            </div>
+            <div class="meta-card">
+              <span class="label">Owner</span>
+              <span class="placeholder">[Person or team]</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="toc" aria-label="Report contents">
+          <a href="#summary">Summary</a>
+          <a href="#existing-implementation">Existing Implementation</a>
+          <a href="#new-libraries-and-packages">Libraries</a>
+          <a href="#new-implementation">Implementation</a>
+          <a href="#refactoring">Refactoring</a>
+          <a href="#tests-and-user-stories">Tests and Stories</a>
+          <a href="#implementation-order">Order</a>
+          <a href="#risks-and-mitigations">Risks</a>
+        </nav>
+
+        <div class="content">
+          <section class="section" id="summary">
+            <div class="section-header">
+              <div class="section-number">01</div>
+              <div>
+                <h2>Summary</h2>
+                <p class="section-intro">Capture the outcome of planning in one scan-friendly section.</p>
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <div class="panel">
+                <span class="label">Goal</span>
+                <p class="placeholder">[Describe the goal.]</p>
+              </div>
+              <div class="panel">
+                <span class="label">Agreed Approach</span>
+                <p class="placeholder">[Summarize the selected approach.]</p>
+              </div>
+              <div class="panel">
+                <span class="label">Key Decisions</span>
+                <ul>
+                  <li class="placeholder">[Decision and selected option.]</li>
+                </ul>
+              </div>
+              <div class="panel">
+                <span class="label">Open or Deferred Items</span>
+                <ul>
+                  <li class="placeholder">[Open item, deferred item, or "None".]</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="existing-implementation">
+            <div class="section-header">
+              <div class="section-number">02</div>
+              <div>
+                <h2>Existing Implementation</h2>
+                <p class="section-intro">Document what already exists, what will be reused, and what must change.</p>
+              </div>
+            </div>
+
+            <h3>Reused Parts</h3>
+            <p class="section-intro">List existing files, modules, architecture, patterns, APIs, utilities, components, tests, configuration, or infrastructure that the implementation will reuse.</p>
+            <div class="record">
+              <div class="record-title">Reusable implementation item</div>
+              <div class="field-list">
+                <div class="field">
+                  <span class="label">Path or Module</span>
+                  <p class="placeholder">[Path or module]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Current Responsibility</span>
+                  <p class="placeholder">[What it does today.]</p>
+                </div>
+                <div class="field full">
+                  <span class="label">How It Will Be Reused</span>
+                  <p class="placeholder">[How the plan uses it.]</p>
+                </div>
+              </div>
+            </div>
+
+            <h3>Changed Parts</h3>
+            <p class="section-intro">List existing files, modules, architecture, patterns, APIs, utilities, components, tests, configuration, or infrastructure that the implementation will change.</p>
+            <div class="record">
+              <div class="record-title">Changed implementation item</div>
+              <div class="field-list">
+                <div class="field">
+                  <span class="label">Path or Module</span>
+                  <p class="placeholder">[Path or module]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Current Responsibility</span>
+                  <p class="placeholder">[What it does today.]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Planned Change</span>
+                  <p class="placeholder">[What will change.]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Reason for Change</span>
+                  <p class="placeholder">[Why the change is needed.]</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="new-libraries-and-packages">
+            <div class="section-header">
+              <div class="section-number">03</div>
+              <div>
+                <h2>New Libraries and Packages</h2>
+                <p class="section-intro">List every new dependency, plugin, package, service, API, or tool that will be added.</p>
+              </div>
+            </div>
+
+            <div class="notice">
+              If no new dependencies are needed, write: <strong>No new libraries or packages are planned.</strong>
+            </div>
+
+            <div class="record">
+              <div class="record-title">Dependency or tool</div>
+              <div class="field-list">
+                <div class="field">
+                  <span class="label">Name</span>
+                  <p class="placeholder">[Dependency name]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Purpose</span>
+                  <p class="placeholder">[Why it is needed.]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Why This Option</span>
+                  <p class="placeholder">[Why this was selected.]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Alternatives Considered</span>
+                  <p class="placeholder">[Alternatives and reasons rejected.]</p>
+                </div>
+                <div class="field full">
+                  <span class="label">Install or Setup Notes</span>
+                  <p class="placeholder">[Commands, config, or setup details.]</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="new-implementation">
+            <div class="section-header">
+              <div class="section-number">04</div>
+              <div>
+                <h2>New Implementation</h2>
+                <p class="section-intro">Describe how the implementation will work and where the new behavior lives.</p>
+              </div>
+            </div>
+
+            <div class="two-column">
+              <div class="panel">
+                <span class="label">Structure</span>
+                <ul>
+                  <li class="placeholder">[New files, modules, components, routes, services, schemas, or APIs to create.]</li>
+                  <li class="placeholder">[Integration points with existing code.]</li>
+                </ul>
+              </div>
+              <div class="panel">
+                <span class="label">Behavior</span>
+                <ul>
+                  <li class="placeholder">[Data flow and control flow.]</li>
+                  <li class="placeholder">[State management, validation, error handling, loading states, permissions, and edge cases.]</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="record">
+              <div class="record-title">Step-by-step implementation outline</div>
+              <ol>
+                <li class="placeholder">[Implementation step.]</li>
+                <li class="placeholder">[Implementation step.]</li>
+                <li class="placeholder">[Implementation step.]</li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="section" id="refactoring">
+            <div class="section-header">
+              <div class="section-number">05</div>
+              <div>
+                <h2>Refactoring</h2>
+                <p class="section-intro">List any cleanup, rewrites, or structural changes needed to make the implementation clean and maintainable.</p>
+              </div>
+            </div>
+
+            <div class="notice">
+              If no refactoring is needed, write: <strong>No refactoring is planned beyond the feature changes.</strong>
+            </div>
+
+            <div class="record">
+              <div class="record-title">Refactoring item</div>
+              <div class="field-list">
+                <div class="field">
+                  <span class="label">Target</span>
+                  <p class="placeholder">[File, module, or subsystem.]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Timing</span>
+                  <p class="placeholder">[Before implementation, during implementation, or optional follow-up.]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Reason</span>
+                  <p class="placeholder">[Why refactoring is needed.]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Scope</span>
+                  <p class="placeholder">[What is included and excluded.]</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="tests-and-user-stories">
+            <div class="section-header">
+              <div class="section-number">06</div>
+              <div>
+                <h2>Tests and User Stories</h2>
+                <p class="section-intro">Define user value and the tests to write before production code.</p>
+              </div>
+            </div>
+
+            <h3>User Stories</h3>
+            <div class="panel">
+              <ul>
+                <li class="placeholder">As a [user/persona], I want [capability], so that [outcome].</li>
+              </ul>
+            </div>
+
+            <h3>Tests to Write Before Implementation</h3>
+            <div class="record">
+              <div class="record-title">Test case</div>
+              <div class="field-list">
+                <div class="field">
+                  <span class="label">Test Name</span>
+                  <p class="placeholder">[Test name]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Type</span>
+                  <p class="placeholder">[Unit, integration, component, end-to-end, contract, visual, accessibility, or other.]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Behavior Covered</span>
+                  <p class="placeholder">[Behavior under test.]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Expected Initial Failure</span>
+                  <p class="placeholder">[Why this should fail before implementation.]</p>
+                </div>
+                <div class="field full">
+                  <span class="label">Relevant Files or Modules</span>
+                  <p class="placeholder">[Files or modules.]</p>
+                </div>
+              </div>
+            </div>
+
+            <h3>Acceptance Criteria</h3>
+            <div class="panel">
+              <ul>
+                <li class="placeholder">[Observable criterion confirming the feature is complete.]</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="section" id="implementation-order">
+            <div class="section-header">
+              <div class="section-number">07</div>
+              <div>
+                <h2>Implementation Order</h2>
+                <p class="section-intro">Lay out the recommended TDD-oriented sequence.</p>
+              </div>
+            </div>
+
+            <ol class="ordered-workflow">
+              <li><p><strong>First failing test:</strong> <span class="placeholder">[Test]</span></p></li>
+              <li><p><strong>Minimal implementation:</strong> <span class="placeholder">[Implementation]</span></p></li>
+              <li><p><strong>Next failing test:</strong> <span class="placeholder">[Test]</span></p></li>
+              <li><p><strong>Next implementation:</strong> <span class="placeholder">[Implementation]</span></p></li>
+              <li><p><strong>Refactor and verification:</strong> <span class="placeholder">[Verification steps]</span></p></li>
+            </ol>
+          </section>
+
+          <section class="section" id="risks-and-mitigations">
+            <div class="section-header">
+              <div class="section-number">08</div>
+              <div>
+                <h2>Risks and Mitigations</h2>
+                <p class="section-intro">Record implementation risks and the plan for reducing them.</p>
+              </div>
+            </div>
+
+            <div class="record warning">
+              <div class="record-title">Risk item</div>
+              <div class="field-list">
+                <div class="field">
+                  <span class="label">Risk</span>
+                  <p class="placeholder">[Risk]</p>
+                </div>
+                <div class="field">
+                  <span class="label">Impact</span>
+                  <p class="placeholder">[Impact]</p>
+                </div>
+                <div class="field full">
+                  <span class="label">Mitigation</span>
+                  <p class="placeholder">[Mitigation]</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="assumptions">
+            <div class="section-header">
+              <div class="section-number">09</div>
+              <div>
+                <h2>Assumptions</h2>
+                <p class="section-intro">Make unresolved assumptions visible before implementation starts.</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <ul>
+                <li class="placeholder">[Assumption, or "No unresolved assumptions."]</li>
+              </ul>
+            </div>
+          </section>
+
+          <p class="footer-note">This report is an HTML planning artifact. It should stay focused on agreed implementation decisions and should not be converted to Markdown unless the user explicitly requests a different format.</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
