@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pre-Implementation Report</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --page: #f3f6f5;
+        --paper: #ffffff;
+        --ink: #172026;
+        --muted: #66757f;
+        --border: #d9e1e2;
+        --border-strong: #b9c7c9;
+        --accent: #0f766e;
+        --accent-ink: #0b4f4a;
+        --accent-soft: #e7f4f1;
+        --blue: #2563eb;
+        --blue-soft: #eaf0ff;
+        --green: #1a7f37;
+        --green-soft: #dafbe1;
+        --red: #b42318;
+        --red-soft: #ffebe9;
+        --amber: #b45309;
+        --amber-soft: #fff4df;
+        --shadow: 0 18px 42px rgba(23, 32, 38, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background:
+          linear-gradient(180deg, #e9f1ef 0, var(--page) 280px);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.58;
+      }
+
+      a {
+        color: var(--accent-ink);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      main {
+        margin: 0 auto;
+        padding: 36px 0 64px;
+        width: min(1180px, calc(100% - 32px));
+      }
+
+      .report-shell {
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(185, 199, 201, 0.68);
+        border-radius: 18px;
+        box-shadow: var(--shadow);
+        overflow: hidden;
+      }
+
+      .hero {
+        background: var(--paper);
+        border-top: 6px solid var(--accent);
+        padding: 34px 36px 28px;
+      }
+
+      .eyebrow {
+        align-items: center;
+        color: var(--accent-ink);
+        display: inline-flex;
+        font-size: 0.78rem;
+        font-weight: 800;
+        gap: 8px;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        background: var(--accent);
+        border-radius: 999px;
+        content: "";
+        display: inline-block;
+        height: 8px;
+        width: 8px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      h1 {
+        font-size: 3.1rem;
+        font-weight: 760;
+        letter-spacing: 0;
+        line-height: 1.05;
+        margin-top: 12px;
+        max-width: 860px;
+      }
+
+      .hero-note {
+        color: var(--muted);
+        font-size: 1rem;
+        margin-top: 14px;
+        max-width: 780px;
+      }
+
+      .meta-grid {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        margin-top: 28px;
+      }
+
+      .meta-card {
+        background: #f8faf9;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        min-height: 86px;
+        padding: 14px;
+      }
+
+      .label {
+        color: var(--muted);
+        display: block;
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0;
+        line-height: 1.3;
+        text-transform: uppercase;
+      }
+
+      .value,
+      .placeholder {
+        color: var(--ink);
+      }
+
+      .placeholder {
+        color: #7a878f;
+      }
+
+      .meta-card .value,
+      .meta-card .placeholder {
+        display: block;
+        font-weight: 650;
+        margin-top: 8px;
+      }
+
+      .toc {
+        background: #fbfcfc;
+        border-bottom: 1px solid var(--border);
+        border-top: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 14px 36px;
+      }
+
+      .toc a {
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--ink);
+        font-size: 0.88rem;
+        font-weight: 650;
+        padding: 6px 12px;
+      }
+
+      .content {
+        background: var(--paper);
+        padding: 10px 36px 38px;
+      }
+
+      .section {
+        border-top: 1px solid var(--border);
+        padding: 30px 0;
+      }
+
+      .section:first-child {
+        border-top: 0;
+      }
+
+      .section-header {
+        align-items: start;
+        display: grid;
+        gap: 16px;
+        grid-template-columns: 64px minmax(0, 1fr);
+        margin-bottom: 18px;
+      }
+
+      .section-number {
+        align-items: center;
+        background: var(--accent-soft);
+        border: 1px solid #b6ddd7;
+        border-radius: 10px;
+        color: var(--accent-ink);
+        display: flex;
+        font-weight: 800;
+        height: 44px;
+        justify-content: center;
+        width: 44px;
+      }
+
+      h2 {
+        font-size: 1.55rem;
+        font-weight: 760;
+        letter-spacing: 0;
+        line-height: 1.18;
+      }
+
+      .section-intro {
+        color: var(--muted);
+        margin-top: 7px;
+        max-width: 820px;
+      }
+
+      h3 {
+        color: #26333a;
+        font-size: 1.02rem;
+        font-weight: 760;
+        letter-spacing: 0;
+        margin: 22px 0 10px;
+      }
+
+      code {
+        background: #eef3f2;
+        border: 1px solid #d7e2e0;
+        border-radius: 6px;
+        font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+        font-size: 0.92em;
+        padding: 2px 6px;
+        word-break: break-word;
+      }
+
+      .summary-grid,
+      .two-column,
+      .field-list {
+        display: grid;
+        gap: 14px;
+      }
+
+      .summary-grid,
+      .two-column {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .panel {
+        background: #fbfcfc;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 16px;
+      }
+
+      .panel.full {
+        grid-column: 1 / -1;
+      }
+
+      .field-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .field {
+        min-width: 0;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      .field p {
+        margin-top: 5px;
+      }
+
+      .record {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-left: 4px solid var(--accent);
+        border-radius: 10px;
+        margin-top: 12px;
+        padding: 16px;
+      }
+
+      .record-title {
+        color: var(--accent-ink);
+        font-size: 0.92rem;
+        font-weight: 800;
+        margin-bottom: 12px;
+      }
+
+      .notice {
+        background: var(--blue-soft);
+        border: 1px solid #c9d8ff;
+        border-left: 4px solid var(--blue);
+        border-radius: 10px;
+        color: #1e3a8a;
+        margin-top: 14px;
+        padding: 14px 16px;
+      }
+
+      .status {
+        border-radius: 999px;
+        display: inline-flex;
+        font-size: 0.9rem;
+        font-weight: 800;
+        line-height: 1.2;
+        padding: 6px 10px;
+      }
+
+      .status.ready {
+        background: var(--green-soft);
+        color: var(--green);
+      }
+
+      .status.blocked {
+        background: var(--red-soft);
+        color: var(--red);
+      }
+
+      .status.pending {
+        background: var(--amber-soft);
+        color: var(--amber);
+      }
+
+      .table-wrap {
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        margin-top: 12px;
+        overflow: hidden;
+      }
+
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      th,
+      td {
+        border-bottom: 1px solid var(--border);
+        padding: 10px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #f2f6f5;
+        color: #35444c;
+        font-size: 0.76rem;
+        font-weight: 800;
+        letter-spacing: 0;
+        text-transform: uppercase;
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .footer-note {
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.9rem;
+        padding-top: 22px;
+      }
+
+      @media (max-width: 820px) {
+        main {
+          padding: 16px 0 34px;
+          width: min(100% - 20px, 1180px);
+        }
+
+        .hero,
+        .content,
+        .toc {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .meta-grid,
+        .summary-grid,
+        .two-column,
+        .field-list {
+          grid-template-columns: 1fr;
+        }
+
+        .section-header {
+          grid-template-columns: 1fr;
+        }
+
+        .section-number {
+          height: 36px;
+          width: 36px;
+        }
+
+        h1 {
+          font-size: 2.15rem;
+        }
+
+        h2 {
+          font-size: 1.32rem;
+        }
+
+        .table-wrap {
+          overflow-x: auto;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+        }
+
+        main {
+          padding: 0;
+          width: 100%;
+        }
+
+        .report-shell {
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+
+        .toc {
+          display: none;
+        }
+
+        .section {
+          break-inside: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article class="report-shell">
+        <header class="hero">
+          <div class="eyebrow">Pre-Implementation Report</div>
+          <h1>Implementation Readiness</h1>
+          <p class="hero-note">A setup gate confirming the worktree, branch, required local files, baseline tests, TDD tests, and browser QA checklist before product code begins.</p>
+
+          <div class="meta-grid" aria-label="Report metadata">
+            <div class="meta-card">
+              <span class="label">Task</span>
+              <span class="placeholder">[Task name]</span>
+            </div>
+            <div class="meta-card">
+              <span class="label">Created At</span>
+              <span class="placeholder">[Created at]</span>
+            </div>
+            <div class="meta-card">
+              <span class="label">Readiness</span>
+              <span class="status blocked">Ready for implementation: no</span>
+            </div>
+            <div class="meta-card">
+              <span class="label">Blockers</span>
+              <span class="placeholder">[Blockers or none]</span>
+            </div>
+          </div>
+        </header>
+
+        <nav class="toc" aria-label="Report contents">
+          <a href="#worktree">Worktree</a>
+          <a href="#branch">Branch</a>
+          <a href="#setup">Setup</a>
+          <a href="#automated-tests">Automated Tests</a>
+          <a href="#e2e-tests">Browser QA</a>
+          <a href="#readiness">Readiness</a>
+        </nav>
+
+        <div class="content">
+          <section class="section" id="worktree">
+            <div class="section-header">
+              <div class="section-number">01</div>
+              <div>
+                <h2>Worktree</h2>
+                <p class="section-intro">Confirm the worktree was created from the latest GitHub state of the selected base branch.</p>
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <div class="panel">
+                <span class="label">Worktree Name</span>
+                <p class="placeholder">[Worktree name]</p>
+              </div>
+              <div class="panel">
+                <span class="label">Base Branch</span>
+                <p class="placeholder">[Base branch]</p>
+              </div>
+              <div class="panel">
+                <span class="label">Latest GitHub Changes Pulled First</span>
+                <p class="placeholder">[Yes or no]</p>
+              </div>
+              <div class="panel">
+                <span class="label">Pull Command</span>
+                <p><code>[Pull command]</code></p>
+              </div>
+              <div class="panel full">
+                <span class="label">Worktree Path</span>
+                <p><code>[Worktree path]</code></p>
+              </div>
+              <div class="panel full">
+                <span class="label">Worktree Link</span>
+                <p><a href="file:///absolute/path/to/worktree">[Worktree path]</a></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="branch">
+            <div class="section-header">
+              <div class="section-number">02</div>
+              <div>
+                <h2>Branch</h2>
+                <p class="section-intro">Confirm the branch was created in the worktree and uses the same name as the worktree.</p>
+              </div>
+            </div>
+
+            <div class="summary-grid">
+              <div class="panel">
+                <span class="label">Branch Name</span>
+                <p class="placeholder">[Branch name]</p>
+              </div>
+              <div class="panel">
+                <span class="label">Matches Worktree Name</span>
+                <p class="placeholder">[Yes or no]</p>
+              </div>
+              <div class="panel full">
+                <span class="label">Creation Command</span>
+                <p><code>[Branch creation command]</code></p>
+              </div>
+            </div>
+          </section>
+
+          <section class="section" id="setup">
+            <div class="section-header">
+              <div class="section-number">03</div>
+              <div>
+                <h2>Setup Results</h2>
+                <p class="section-intro">Record the required non-GitHub files, dependency setup, hooks, baseline tests, and local assets folder.</p>
+              </div>
+            </div>
+
+            <h3>Required Non-GitHub Files</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>File</th>
+                    <th>Source</th>
+                    <th>Destination</th>
+                    <th>Status</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>[File]</td>
+                    <td>[Source]</td>
+                    <td>[Destination]</td>
+                    <td>[Status]</td>
+                    <td>[Notes]</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="two-column">
+              <div class="record">
+                <div class="record-title">Dependencies</div>
+                <div class="field-list">
+                  <div class="field full">
+                    <span class="label">Install Command</span>
+                    <p><code>[Install command]</code></p>
+                  </div>
+                  <div class="field">
+                    <span class="label">Result</span>
+                    <p class="placeholder">[Install result]</p>
+                  </div>
+                  <div class="field">
+                    <span class="label">Notes</span>
+                    <p class="placeholder">[Install notes]</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="record">
+                <div class="record-title">Husky And Pre-Commit</div>
+                <div class="field-list">
+                  <div class="field">
+                    <span class="label">Project Uses Husky</span>
+                    <p class="placeholder">[Yes, no, or unknown]</p>
+                  </div>
+                  <div class="field">
+                    <span class="label">Pre-Commit Result</span>
+                    <p class="placeholder">[Pre-commit result]</p>
+                  </div>
+                  <div class="field full">
+                    <span class="label">Setup Command</span>
+                    <p><code>[Husky setup command]</code></p>
+                  </div>
+                  <div class="field full">
+                    <span class="label">Verification Command</span>
+                    <p><code>[Pre-commit verification command]</code></p>
+                  </div>
+                  <div class="field full">
+                    <span class="label">Notes</span>
+                    <p class="placeholder">[Husky notes]</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3>Baseline Tests</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Command</th>
+                    <th>Result</th>
+                    <th>Notes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>[Baseline test command]</code></td>
+                    <td>[Baseline test result]</td>
+                    <td>[Baseline test notes]</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="notice">
+              <strong>Implementation assets:</strong>
+              <code>[Implementation assets path]</code>
+              <span class="placeholder">Created: [Yes or no]</span>
+            </div>
+          </section>
+
+          <section class="section" id="automated-tests">
+            <div class="section-header">
+              <div class="section-number">04</div>
+              <div>
+                <h2>Automated Tests Created</h2>
+                <p class="section-intro">List the TDD tests written before implementation and confirm their expected failing status.</p>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Test File</th>
+                    <th>Test Name</th>
+                    <th>Command</th>
+                    <th>Expected Failure</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>[Test file]</td>
+                    <td>[Test name]</td>
+                    <td><code>[Test command]</code></td>
+                    <td>[Expected failure]</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="section" id="e2e-tests">
+            <div class="section-header">
+              <div class="section-number">05</div>
+              <div>
+                <h2>Browser E2E QA Tests</h2>
+                <p class="section-intro">List the browser-verifiable user-story tests generated in the implementation assets folder.</p>
+              </div>
+            </div>
+
+            <div class="panel">
+              <span class="label">QA JSON Path</span>
+              <p><code>[QA JSON path]</code></p>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>User Story</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>[E2E ID]</td>
+                    <td>[E2E title]</td>
+                    <td>[E2E user story]</td>
+                    <td><span class="status pending">pending</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="section" id="readiness">
+            <div class="section-header">
+              <div class="section-number">06</div>
+              <div>
+                <h2>Final Readiness</h2>
+                <p class="section-intro">State whether implementation can begin and document any remaining blocker clearly.</p>
+              </div>
+            </div>
+
+            <p><span class="status blocked">Ready for implementation: no</span></p>
+            <p class="section-intro">[Final notes]</p>
+          </section>
+
+          <p class="footer-note">Generated before implementation. Keep this file in <code>implementation assets</code> with the rest of the task evidence.</p>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>
